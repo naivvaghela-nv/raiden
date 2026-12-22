@@ -1,0 +1,51 @@
+@import "palette.css";
+
+* {
+    font-family: var(--rd-font);
+    font-size: 13px;
+    color: inherit;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    min-height: 0;
+}
+window { background: transparent; color: var(--rd-text); }
+#bar {
+    background: alpha(var(--rd-base), 0.94);
+    border: 1px solid var(--rd-line);
+    border-radius: 24px;
+    padding: 3px 8px;
+}
+button, box, label { background: transparent; }
+button {
+    border-radius: 16px;
+    padding: 0 9px;
+    min-width: 0;
+    transition: background-color 120ms ease;
+}
+button:hover { background-color: var(--rd-surface); }
+.workspaces .item {
+    color: var(--rd-muted);
+    font-size: 12px;
+    margin: 1px 2px;
+    min-width: 10px;
+}
+.workspaces .item.focused {
+    background-color: var(--rd-accent);
+    color: var(--rd-ink);
+    font-weight: bold;
+}
+.workspaces .item.urgent { color: var(--rd-alert); }
+.clock { font-weight: bold; }
+.battery { margin: 0 8px; }
+.popup, popover contents {
+    background-color: var(--rd-base);
+    border: 1px solid var(--rd-line);
+    border-radius: 18px;
+    color: var(--rd-text);
+    padding: 16px;
+}
+.popup-clock .calendar-clock { font-size: 24px; margin-bottom: 10px; }
+calendar { background: transparent; }
+calendar .today, scale highlight { background-color: var(--rd-accent); color: var(--rd-ink); }
+calendar label:selected { background-color: var(--rd-surface); }

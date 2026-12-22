@@ -1,0 +1,11 @@
+:root {
+    --rd-base: #151720;
+    --rd-surface: #242734;
+    --rd-line: #363a4a;
+    --rd-text: #f2f3fc;
+    --rd-muted: #a2a9be;
+    --rd-accent: #f7d878;
+    --rd-ink: #291e00;
+    --rd-alert: #ff969e;
+    --rd-font: "JetBrainsMono Nerd Font", monospace;
+}

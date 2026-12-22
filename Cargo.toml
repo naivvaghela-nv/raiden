@@ -1,0 +1,22 @@
+[package]
+name = "raiden"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "A configurable Wayland desktop shell for Hyprland"
+repository = "https://github.com/naivvaghela-nv/raiden"
+publish = false
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+toml = "0.9"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = true

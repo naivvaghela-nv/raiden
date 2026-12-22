@@ -1,0 +1,39 @@
+# Raiden
+
+A configurable Rust desktop shell for Arch Linux and Hyprland. Raiden uses [Ironbar](https://github.com/JakeStanger/ironbar) for workspaces, a calendar, audio, battery and SwayNC. The bar runs in the foreground. Raiden hands off to Ironbar after validation, so there is no second background supervisor.
+
+## Try it
+
+Build with stable Rust (1.89 or newer), Cargo and a system linker. Install Ironbar with the clock, workspaces, battery, volume and notifications modules. The examples use JetBrainsMono Nerd Font, PipeWire with PulseAudio compatibility and SwayNC.
+
+```sh
+cargo build --release --locked
+export PATH="$PWD/target/release:$PATH"
+raiden init
+raiden check
+raiden start
+```
+
+Run from a Wayland session. Stop the bar with Ctrl+C. Starting Raiden alongside Waybar adds another bar. Your compositor settings, shortcuts and login shell stay as they are.
+
+## Customize
+
+Raiden reads `$XDG_CONFIG_HOME/raiden`, normally `~/.config/raiden`. Set `RAIDEN_CONFIG_DIR` to try a separate profile. Run `raiden init` to create missing files. It preserves edits to existing files.
+
+| File | Purpose |
+| --- | --- |
+| [bar.toml](config/bar.toml) | Native Ironbar modules, edges, margins, clock format and workspace favorites |
+| [bar.css](config/bar.css) | Bar, workspace, calendar and popup styling |
+| [palette.css](config/palette.css) | Colors and fonts |
+
+Keep the bar name `raiden`. Run `raiden check` to validate the TOML and stylesheet paths with Ironbar, then `raiden reload` from another terminal in the same session. GTK parses the styles when the UI opens. Only run profiles you trust. Ironbar modules can run commands.
+
+## Development
+
+```sh
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+```
+
+[MIT license](LICENSE)

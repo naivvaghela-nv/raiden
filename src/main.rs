@@ -1,0 +1,104 @@
+mod config;
+use anyhow::{Context, Result, bail, ensure};
+use std::{
+    env, fs,
+    os::unix::process::CommandExt,
+    path::Path,
+    process::{Command, Stdio},
+};
+
+const USAGE: &str = "Raiden • Wayland desktop shell
+
+  raiden init     Create missing configuration files, preserving edits
+  raiden check    Validate the Ironbar configuration
+  raiden start    Run the desktop bar in the foreground
+  raiden reload   Apply configuration to the running Raiden bar
+
+Set RAIDEN_CONFIG_DIR to use a different profile.";
+
+fn command(program: &str, root: &Path) -> Result<Command> {
+    let mut cmd = Command::new(program);
+    cmd.env("RAIDEN_EXE", env::current_exe()?)
+        .env("RAIDEN_CONFIG_DIR", root);
+    Ok(cmd)
+}
+
+fn bar(root: &Path) -> Result<Command> {
+    let mut cmd = command("ironbar", root)?;
+    cmd.arg("-c")
+        .arg(root.join("bar.toml"))
+        .arg("-t")
+        .arg(root.join("bar.css"));
+    Ok(cmd)
+}
+
+fn check(root: &Path) -> Result<()> {
+    let bar_config: toml::Table = fs::read_to_string(root.join("bar.toml"))?.parse()?;
+    ensure!(
+        bar_config.get("name").and_then(|v| v.as_str()) == Some("raiden"),
+        "bar.toml must set name = \"raiden\" to identify this bar"
+    );
+    for file in ["palette.css", "bar.css"] {
+        ensure!(root.join(file).is_file(), "missing {file}");
+    }
+    let status = bar(root)?
+        .arg("-vv")
+        .status()
+        .context("cannot run ironbar")?;
+    ensure!(status.success(), "Ironbar rejected the configuration");
+    Ok(())
+}
+
+fn run() -> Result<()> {
+    let mut args = env::args().skip(1);
+    let op = args.next().unwrap_or_else(|| "help".into());
+    ensure!(args.next().is_none(), "expected one command\n{USAGE}");
+    match op.as_str() {
+        "-h" | "--help" | "help" => {
+            println!("{USAGE}");
+            return Ok(());
+        }
+        "-V" | "--version" => {
+            println!("raiden {}", env!("CARGO_PKG_VERSION"));
+            return Ok(());
+        }
+        _ => {}
+    }
+    let root = config::directory()?;
+    match op.as_str() {
+        "init" => config::init(&root),
+        "check" => {
+            check(&root)?;
+            println!("Configuration OK • {}", root.display());
+            Ok(())
+        }
+        "start" => {
+            check(&root)?;
+            let occupied = Command::new("ironbar")
+                .arg("ping")
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()?;
+            ensure!(!occupied.success(), "an Ironbar session is already running");
+            Err(bar(&root)?.exec()).context("cannot start ironbar")
+        }
+        "reload" => {
+            check(&root)?;
+            let status = Command::new("ironbar")
+                .args(["bar", "raiden", "get-visible"])
+                .stdout(Stdio::null())
+                .status()?;
+            ensure!(status.success(), "no running Raiden bar");
+            Err(Command::new("ironbar").arg("reload").exec()).context("cannot reload ironbar")
+        }
+        _ => bail!("unknown command {op}\n{USAGE}"),
+    }
+}
+
+fn main() -> std::process::ExitCode {
+    if let Err(error) = run() {
+        eprintln!("raiden: {error:#}");
+        return std::process::ExitCode::FAILURE;
+    }
+    std::process::ExitCode::SUCCESS
+}

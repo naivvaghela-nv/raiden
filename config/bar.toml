@@ -1,0 +1,32 @@
+# Native Ironbar config. Keep name = "raiden" for the reload command.
+name = "raiden"
+position = "top"
+height = 36
+margin = { top = 6, left = 80, right = 80 }
+exclusive_zone = true
+popup_gap = 8
+
+[[start]]
+type = "workspaces"
+favorites = ["1", "2", "3", "4", "5"]
+sort = "name"
+all_monitors = true
+
+[[center]]
+type = "clock"
+format = "%H:%M   %a %d %b"
+format_popup = "%H:%M"
+
+[[end]]
+type = "volume"
+format = "{icon}  {percentage}%"
+mute_format = "{icon}  Muted"
+
+[[end]]
+type = "battery"
+icon_size = 16
+show_if = "test -d /sys/class/power_supply/BAT0 || test -d /sys/class/power_supply/BAT1"
+
+[[end]]
+type = "notifications"
+show_count = false

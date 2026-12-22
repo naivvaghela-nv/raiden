@@ -24,6 +24,9 @@ button {
     transition: background-color 120ms ease;
 }
 button:hover { background-color: var(--rd-surface); }
+.launch button, .controls button { color: var(--rd-accent); font-weight: bold; }
+.controls label { font-size: 16px; }
+.workspaces { margin-left: 10px; }
 .workspaces .item {
     color: var(--rd-muted);
     font-size: 12px;

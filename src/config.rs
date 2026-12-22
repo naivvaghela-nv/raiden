@@ -1,4 +1,5 @@
 use anyhow::{Context, Result, ensure};
+use serde::Deserialize;
 use std::{
     env, fs,
     io::Write,
@@ -6,10 +7,57 @@ use std::{
 };
 
 const FILES: &[(&str, &str)] = &[
+    ("raiden.toml", include_str!("../config/raiden.toml")),
     ("bar.toml", include_str!("../config/bar.toml")),
     ("palette.css", include_str!("../config/palette.css")),
     ("bar.css", include_str!("../config/bar.css")),
+    ("launcher.css", include_str!("../config/launcher.css")),
 ];
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Settings {
+    pub favorites: Vec<String>,
+    pub width: i32,
+    pub rows: usize,
+    pub actions: Vec<Action>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Action {
+    pub name: String,
+    pub icon: String,
+    pub command: Vec<String>,
+}
+
+impl Settings {
+    fn parse(source: &str) -> Result<Self> {
+        let settings: Self = toml::from_str(source)?;
+        ensure!(
+            (320..=1400).contains(&settings.width),
+            "width must be 320–1400"
+        );
+        ensure!((2..=12).contains(&settings.rows), "rows must be 2–12");
+        for action in &settings.actions {
+            ensure!(!action.name.trim().is_empty(), "empty action name");
+            ensure!(
+                action.command.first().is_some_and(|s| !s.trim().is_empty())
+                    && !action.command.iter().any(|s| s.contains('\0')),
+                "invalid command for {}",
+                action.name
+            );
+        }
+        Ok(settings)
+    }
+
+    pub fn load(root: &Path) -> Result<Self> {
+        let path = root.join("raiden.toml");
+        let text = fs::read_to_string(&path)
+            .with_context(|| format!("cannot read {} (try raiden init)", path.display()))?;
+        Self::parse(&text).with_context(|| format!("invalid {}", path.display()))
+    }
+}
 
 pub fn directory() -> Result<PathBuf> {
     let var = |name| {
@@ -61,6 +109,19 @@ mod tests {
             fs::read_to_string(root.join("palette.css")).unwrap(),
             "custom"
         );
-        assert!(root.join("bar.toml").is_file());
+        assert_eq!(Settings::load(root).unwrap().rows, 6);
+    }
+
+    #[test]
+    fn catches_typos_bounds_and_empty_commands() {
+        let good = FILES[0].1;
+        for bad in [
+            good.replace("favorites", "favourites"),
+            good.replace("width = 560", "width = 12"),
+            good.replace("rows = 6", "rows = 0"),
+            good.replace("[\"playerctl\", \"play-pause\"]", "[]"),
+        ] {
+            assert!(Settings::parse(&bad).is_err());
+        }
     }
 }

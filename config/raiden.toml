@@ -1,0 +1,30 @@
+# Order your installed favorites by desktop file ID. Missing apps are skipped.
+favorites = ["kitty.desktop", "firefox.desktop", "org.kde.dolphin.desktop", "code.desktop", "org.gnome.TextEditor.desktop"]
+width = 560
+rows = 6
+
+# Commands are argument lists. @raiden resolves to this executable.
+[[actions]]
+name = "Notification center"
+icon = "preferences-system-notifications-symbolic"
+command = ["swaync-client", "--toggle-panel"]
+
+[[actions]]
+name = "Toggle microphone"
+icon = "microphone-sensitivity-high-symbolic"
+command = ["wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle"]
+
+[[actions]]
+name = "Toggle sound"
+icon = "audio-volume-high-symbolic"
+command = ["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]
+
+[[actions]]
+name = "Play or pause"
+icon = "media-playback-start-symbolic"
+command = ["playerctl", "play-pause"]
+
+[[actions]]
+name = "Reload desktop"
+icon = "view-refresh-symbolic"
+command = ["@raiden", "reload"]

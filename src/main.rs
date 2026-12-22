@@ -1,4 +1,7 @@
 mod config;
+mod search;
+mod ui;
+
 use anyhow::{Context, Result, bail, ensure};
 use std::{
     env, fs,
@@ -10,8 +13,10 @@ use std::{
 const USAGE: &str = "Raiden • Wayland desktop shell
 
   raiden init     Create missing configuration files, preserving edits
-  raiden check    Validate the Ironbar configuration
+  raiden check    Validate the launcher and Ironbar configuration
   raiden start    Run the desktop bar in the foreground
+  raiden apps     Search installed applications
+  raiden panel    Open desktop controls
   raiden reload   Apply configuration to the running Raiden bar
 
 Set RAIDEN_CONFIG_DIR to use a different profile.";
@@ -33,12 +38,13 @@ fn bar(root: &Path) -> Result<Command> {
 }
 
 fn check(root: &Path) -> Result<()> {
+    config::Settings::load(root)?;
     let bar_config: toml::Table = fs::read_to_string(root.join("bar.toml"))?.parse()?;
     ensure!(
         bar_config.get("name").and_then(|v| v.as_str()) == Some("raiden"),
         "bar.toml must set name = \"raiden\" to identify this bar"
     );
-    for file in ["palette.css", "bar.css"] {
+    for file in ["palette.css", "bar.css", "launcher.css"] {
         ensure!(root.join(file).is_file(), "missing {file}");
     }
     let status = bar(root)?
@@ -91,6 +97,7 @@ fn run() -> Result<()> {
             ensure!(status.success(), "no running Raiden bar");
             Err(Command::new("ironbar").arg("reload").exec()).context("cannot reload ironbar")
         }
+        "apps" | "panel" => ui::open(&root, config::Settings::load(&root)?, op == "panel"),
         _ => bail!("unknown command {op}\n{USAGE}"),
     }
 }

@@ -1,0 +1,64 @@
+@import "palette.css";
+
+window.raiden {
+    background: rgba(5, 7, 14, 0.32);
+    color: var(--rd-text);
+    font-family: var(--rd-font);
+    font-size: 14px;
+}
+.raiden .card {
+    background: var(--rd-base);
+    border-radius: 22px;
+    border: 1px solid var(--rd-line);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.38);
+}
+.raiden button, .raiden entry, .raiden text {
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    border: none;
+    color: inherit;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+}
+.raiden button { transition: background-color 90ms ease; }
+.raiden .header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--rd-line);
+}
+.raiden .header image, .raiden .brand, .raiden .enter { color: var(--rd-accent); }
+.raiden .brand { font-weight: bold; }
+.raiden entry { font-size: 18px; caret-color: var(--rd-accent); }
+.raiden entry placeholder { color: var(--rd-muted); }
+.raiden .escape {
+    font-size: 11px;
+    color: var(--rd-muted);
+    padding: 3px 7px;
+    border: 1px solid var(--rd-line);
+    border-radius: 6px;
+}
+.raiden .switcher { padding: 14px 23px 10px 16px; }
+.raiden .switcher button {
+    border-radius: 8px;
+    color: var(--rd-muted);
+    font-size: 12px;
+    padding: 6px 10px;
+}
+.raiden .switcher button.current {
+    background: var(--rd-accent);
+    color: var(--rd-ink);
+    font-weight: bold;
+}
+.raiden .results { padding: 0 12px 12px; }
+.raiden .result { padding: 9px 13px; border-radius: 11px; }
+.raiden .result:hover, .raiden .escape:hover, .raiden .switcher button:not(.current):hover {
+    background: alpha(var(--rd-surface), 0.72);
+}
+.raiden .result.active { background-color: var(--rd-surface); }
+.raiden .footer {
+    border-top: 1px solid var(--rd-line);
+    padding: 15px 24px;
+}
+.raiden .count, .raiden .footer { font-size: 12px; color: var(--rd-muted); }
+.raiden .failure { color: var(--rd-alert); }

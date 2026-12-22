@@ -7,6 +7,15 @@ exclusive_zone = true
 popup_gap = 8
 
 [[start]]
+type = "custom"
+class = "launch"
+
+[[start.bar]]
+type = "button"
+label = "  Raiden"
+on_click = '!"$RAIDEN_EXE" apps'
+
+[[start]]
 type = "workspaces"
 favorites = ["1", "2", "3", "4", "5"]
 sort = "name"
@@ -30,3 +39,12 @@ show_if = "test -d /sys/class/power_supply/BAT0 || test -d /sys/class/power_supp
 [[end]]
 type = "notifications"
 show_count = false
+
+[[end]]
+type = "custom"
+class = "controls"
+
+[[end.bar]]
+type = "button"
+label = "󰒓"
+on_click = '!"$RAIDEN_EXE" panel'

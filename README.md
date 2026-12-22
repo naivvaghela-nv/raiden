@@ -57,6 +57,10 @@ Raiden reads `$XDG_CONFIG_HOME/raiden`, normally `~/.config/raiden`. Set `RAIDEN
 
 Launcher changes apply the next time it opens. Keep the bar name `raiden`. Run `raiden check` to validate the TOML and stylesheet paths with Ironbar, then `raiden reload` from another terminal in the same session. GTK parses the styles when the UI opens. Only run profiles you trust. Ironbar modules can run commands.
 
+## Optional Hyprland startup
+
+The [Lua startup snippet](integrations/hyprland.lua) is for Hyprland 0.57+. Put the binary on your session PATH first. After testing manually, you can add the snippet to your Lua configuration. If you already start a bar on login, choose which startup line to keep. The snippet adds no keybindings. To revert, restore your previous startup lines.
+
 ## Development
 
 ```sh

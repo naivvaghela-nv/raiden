@@ -2,6 +2,10 @@
 
 A configurable Rust desktop shell for Arch Linux and Hyprland. Raiden uses [Ironbar](https://github.com/JakeStanger/ironbar) for workspaces, a calendar, audio, battery and SwayNC. The bar runs in the foreground. Raiden hands off to Ironbar after validation, so there is no second background supervisor.
 
+| Default | Matugen |
+| --- | --- |
+| ![Raiden controls with golden accents](docs/default.png) | ![Raiden controls with a mint palette](docs/mint.png) |
+
 ## Try it
 
 Build with stable Rust (1.89 or newer), Cargo, a system linker, pkg-config, GTK 4.16+ and gtk4-layer-shell. Install Ironbar with the clock, workspaces, battery, volume and notifications modules. The examples use JetBrainsMono Nerd Font, PipeWire with PulseAudio compatibility and SwayNC.
@@ -56,6 +60,18 @@ Raiden reads `$XDG_CONFIG_HOME/raiden`, normally `~/.config/raiden`. Set `RAIDEN
 | [palette.css](config/palette.css) | Colors and fonts |
 
 Launcher changes apply the next time it opens. Keep the bar name `raiden`. Run `raiden check` to validate the TOML and stylesheet paths with Ironbar, then `raiden reload` from another terminal in the same session. GTK parses the styles when the UI opens. Only run profiles you trust. Ironbar modules can run commands.
+
+## Optional Matugen colors
+
+Back up your palette before enabling automatic generation. Copy [matugen.css](integrations/matugen.css) to `~/.config/matugen/templates/raiden.css` and add this entry to your Matugen config.
+
+```toml
+[templates.raiden]
+input_path = "~/.config/matugen/templates/raiden.css"
+output_path = "~/.config/raiden/palette.css"
+```
+
+Generate your theme as usual. Reopen the launcher and restart the bar with Ctrl+C and `raiden start`. Ironbar 0.19.1 watches the main stylesheet and can miss changes to an imported palette on reload. To revert, remove the template entry and restore your saved palette.
 
 ## Optional Hyprland startup
 

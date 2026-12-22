@@ -5,6 +5,11 @@ rows = 6
 
 # Commands are argument lists. @raiden resolves to this executable.
 [[actions]]
+name = "Open Raiden terminal"
+icon = "utilities-terminal-symbolic"
+command = ["kitty", "@raiden", "term"]
+
+[[actions]]
 name = "Notification center"
 icon = "preferences-system-notifications-symbolic"
 command = ["swaync-client", "--toggle-panel"]

@@ -18,6 +18,7 @@ const USAGE: &str = "Raiden • Wayland desktop shell
   raiden apps     Search installed applications
   raiden panel    Open desktop controls
   raiden reload   Apply configuration to the running Raiden bar
+  raiden term     Start an isolated Nushell session in this terminal
 
 Set RAIDEN_CONFIG_DIR to use a different profile.";
 
@@ -98,6 +99,22 @@ fn run() -> Result<()> {
             Err(Command::new("ironbar").arg("reload").exec()).context("cannot reload ironbar")
         }
         "apps" | "panel" => ui::open(&root, config::Settings::load(&root)?, op == "panel"),
+        "term" => {
+            let home = root.join("nushell");
+            let profile = home.join("config.nu");
+            ensure!(
+                profile.is_file(),
+                "missing {} (try raiden init)",
+                profile.display()
+            );
+            Err(command("nu", &root)?
+                .arg("--config-home")
+                .arg(&home)
+                .arg("--config")
+                .arg(profile)
+                .exec())
+            .context("cannot start nu (install nushell)")
+        }
         _ => bail!("unknown command {op}\n{USAGE}"),
     }
 }

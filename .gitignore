@@ -1,1 +1,4 @@
 /target/
+# Local shell state when trying a profile inside the checkout
+/config/nushell/history*
+/config/nushell/plugin.msgpackz

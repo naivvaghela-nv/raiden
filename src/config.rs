@@ -12,6 +12,10 @@ const FILES: &[(&str, &str)] = &[
     ("palette.css", include_str!("../config/palette.css")),
     ("bar.css", include_str!("../config/bar.css")),
     ("launcher.css", include_str!("../config/launcher.css")),
+    (
+        "nushell/config.nu",
+        include_str!("../config/nushell/config.nu"),
+    ),
 ];
 
 #[derive(Deserialize, Debug)]
@@ -77,7 +81,7 @@ pub fn directory() -> Result<PathBuf> {
 
 // create_new guarantees that repeated initialization cannot truncate user files.
 pub fn init(root: &Path) -> Result<()> {
-    fs::create_dir_all(root)?;
+    fs::create_dir_all(root.join("nushell"))?;
     for &(name, body) in FILES {
         let path = root.join(name);
         match fs::File::create_new(&path) {
@@ -110,6 +114,7 @@ mod tests {
             "custom"
         );
         assert_eq!(Settings::load(root).unwrap().rows, 6);
+        assert!(root.join("nushell/config.nu").is_file());
     }
 
     #[test]

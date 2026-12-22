@@ -36,6 +36,12 @@ icon = "folder-symbolic"
 command = ["dolphin"]
 ```
 
+## Terminal
+
+With [Nushell](https://www.nushell.sh/) installed, run `raiden term` in your terminal. The first control opens it in Kitty. This is an optional Nushell profile with a short prompt, fuzzy completions and separate SQLite history. Type `exit` to return to your usual shell. You can leave Zsh as your login shell.
+
+Inside the profile, use `rd apps`, `rd panel`, `rd check` or `rd reload`. Use `rd config` to change into the current profile directory. Keep any local history files out of version control.
+
 ## Customize
 
 Raiden reads `$XDG_CONFIG_HOME/raiden`, normally `~/.config/raiden`. Set `RAIDEN_CONFIG_DIR` to try a separate profile. Run `raiden init` to create missing files. It preserves edits to existing files.
@@ -46,6 +52,7 @@ Raiden reads `$XDG_CONFIG_HOME/raiden`, normally `~/.config/raiden`. Set `RAIDEN
 | [bar.css](config/bar.css) | Bar, workspace, calendar and popup styling |
 | [raiden.toml](config/raiden.toml) | Favorite desktop IDs, panel actions, width and visible rows |
 | [launcher.css](config/launcher.css) | Search, tabs, results and keyboard hints |
+| [nushell/config.nu](config/nushell/config.nu) | Prompt, history, completions and desktop shortcuts |
 | [palette.css](config/palette.css) | Colors and fonts |
 
 Launcher changes apply the next time it opens. Keep the bar name `raiden`. Run `raiden check` to validate the TOML and stylesheet paths with Ironbar, then `raiden reload` from another terminal in the same session. GTK parses the styles when the UI opens. Only run profiles you trust. Ironbar modules can run commands.

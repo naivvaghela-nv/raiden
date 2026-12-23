@@ -30,6 +30,7 @@ const USAGE: &str = "Raiden • Wayland desktop shell
   raiden panel      Open desktop controls
   raiden reload     Apply configuration to the running Raiden bar
   raiden settings   Open desktop preferences
+  raiden uninstall  Review explicitly installed Arch packages
   raiden files      Open Yazi in this terminal
   raiden term       Start an isolated Nushell session in this terminal
 
@@ -145,6 +146,7 @@ fn run() -> Result<()> {
         }
         "apps" | "panel" => ui::open(&root, config::Settings::load(&root)?, op == "panel"),
         "settings" => ui::settings::open(&root),
+        "uninstall" => ui::packages::open(&root),
         "files" => Err(command("yazi", &root)?
             .env("YAZI_CONFIG_HOME", root.join("yazi"))
             .exec())

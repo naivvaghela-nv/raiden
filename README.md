@@ -38,6 +38,7 @@ raiden apps
 | [`raiden network`](docs/configuration.md#network-and-bluetooth) | Manage connections in nmtui. Use `raiden network status` for a read-only check. |
 | [`raiden bluetooth`](docs/configuration.md#network-and-bluetooth) | Manage devices in Bluetui or bluetoothctl. Use `raiden bluetooth status` to check adapter power. |
 | `raiden settings` | Adjust launcher layout, wallpaper and sound or open Wi-Fi and Bluetooth controls. |
+| `raiden uninstall` | Search removable Arch packages and review a single-package transaction. |
 | `raiden files` | Open [Yazi](https://yazi-rs.github.io/) here. The Files action opens it in Kitty. |
 | `raiden term` | Open an isolated [Nushell](https://www.nushell.sh/) session. Use [`fuck` or `rd fix`](docs/configuration.md#command-correction) to edit a typo. Type `exit` to return. |
 | `raiden reload` | Validate and reload the running Raiden bar. |

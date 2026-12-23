@@ -267,16 +267,29 @@ fn build(root: &Path) -> Result<Window> {
         }
     }
 
-    for (title, icon, operation) in [
-        ("Network & Wi-Fi", "network-wireless-symbolic", "network"),
-        ("Bluetooth", "bluetooth-symbolic", "bluetooth"),
+    for (title, icon, args) in [
+        (
+            "Network & Wi-Fi",
+            "network-wireless-symbolic",
+            &["network", "panel"][..],
+        ),
+        (
+            "Bluetooth",
+            "bluetooth-symbolic",
+            &["bluetooth", "panel"][..],
+        ),
+        (
+            "Installed packages",
+            "system-software-install-symbolic",
+            &["uninstall"][..],
+        ),
     ] {
         let line = row(&content, icon, title);
         let b = button("Manage");
         let note = status.clone();
         b.connect_clicked(move |_| {
-            let child = std::env::current_exe()
-                .and_then(|exe| Command::new(exe).args([operation, "panel"]).spawn());
+            let child =
+                std::env::current_exe().and_then(|exe| Command::new(exe).args(args).spawn());
             match child {
                 Ok(mut child) => {
                     std::thread::spawn(move || {

@@ -94,3 +94,9 @@ To revert, restore your Matugen config, palette and any saved Yazi theme. Touch 
 ## Optional Hyprland startup
 
 The [Lua startup snippet](../integrations/hyprland.lua) is for Hyprland 0.57+. Put the binary on your session PATH first. Use this only for a standalone bar. If you used `raiden switch`, skip this snippet. After testing manually, you can add the snippet to your Lua configuration. If you already start a bar on login, choose which startup line to keep. The snippet adds no keybindings. To revert, restore your previous startup lines.
+
+## Installed packages
+
+Open **Settings → Installed packages**, `raiden uninstall` or `rd uninstall`. The list is based on `pacman -Qet` and excludes selected core packages. This includes eligible AUR packages installed through pacman. It does not cover Flatpaks, manually copied executables or packages with dependents.
+
+Review checks a read-only pacman removal plan against the selected name and version. **Review in Kitty** opens a terminal for interactive sudo and pacman's final confirmation. Read the transaction carefully. Removing a driver or desktop tool can affect other programs even when the dependency check succeeds. Cancel there to keep it. No recursive removal or deletion of home-directory data is requested. Reopen the list to refresh it.

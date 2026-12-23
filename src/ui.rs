@@ -1,4 +1,5 @@
 pub mod connections;
+pub mod packages;
 pub mod settings;
 use crate::{config::Settings, search};
 use anyhow::{Context, Result, ensure};

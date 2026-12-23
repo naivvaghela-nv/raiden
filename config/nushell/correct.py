@@ -20,7 +20,7 @@ except ImportError:
 SUBCOMMANDS = {
     "git": "add bisect blame branch checkout cherry-pick clone commit config diff fetch grep init log merge mv pull push rebase remote reset restore revert rm show stash status switch tag version worktree",
     "cargo": "add build check clean clippy doc fetch fmt help init install new remove run search test tree update",
-    "raiden": "apps bluetooth check doctor files init network panel reload restore settings start status switch term",
+    "raiden": "apps bluetooth check doctor files init network panel reload restore settings start status switch term uninstall",
 }
 COMMON = "git cd ls pwd mkdir cat python python3 cargo raiden npm pip pacman yay grep find echo clear touch mv cp ssh".split()
 WORD = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._+-]*")

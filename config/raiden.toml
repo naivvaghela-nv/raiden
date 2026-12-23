@@ -20,6 +20,11 @@ icon = "system-file-manager-symbolic"
 command = ["kitty", "@raiden", "files"]
 
 [[actions]]
+name = "Terminal multiplexer"
+icon = "view-split-left-right-symbolic"
+command = ["kitty", "@raiden", "cronos"]
+
+[[actions]]
 name = "Network settings and Wi-Fi"
 icon = "network-wireless-symbolic"
 command = ["@raiden", "network", "panel"]

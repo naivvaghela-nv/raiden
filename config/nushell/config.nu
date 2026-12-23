@@ -13,6 +13,7 @@ $env.PROMPT_COMMAND_RIGHT = {|| "" }
 $env.PROMPT_INDICATOR = "› "
 
 # Show help and completions for desktop commands from the terminal.
+def "rd cronos" [...args: string] { ^$env.RAIDEN_EXE cronos ...$args }
 def "rd settings" [] { ^$env.RAIDEN_EXE settings }
 def "rd uninstall" [] { ^$env.RAIDEN_EXE uninstall }
 def "rd files" [] { ^$env.RAIDEN_EXE files }

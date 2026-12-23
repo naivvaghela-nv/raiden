@@ -23,6 +23,10 @@ jobs:
         env:
           CARGO_BUILD_JOBS: '2'
         run: scripts/check
+      - name: Exercise the Rust multiplexer in private terminals
+        run: |
+          python3 tests/cronos.py
+          TEST_NU=1 python3 tests/cronos.py
       - name: Check Nushell correction rules
         run: python3 tests/corrections.py
       - name: Check panel and Nushell device controls with simulated clients

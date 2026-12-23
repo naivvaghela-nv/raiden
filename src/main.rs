@@ -31,6 +31,7 @@ const USAGE: &str = "Raiden • Wayland desktop shell
   raiden reload     Apply configuration to the running Raiden bar
   raiden settings   Open desktop preferences
   raiden uninstall  Review explicitly installed Arch packages
+  raiden cronos     Create a persistent terminal, or pass list, attach or kill
   raiden files      Open Yazi in this terminal
   raiden term       Start an isolated Nushell session in this terminal
 
@@ -74,6 +75,20 @@ fn check(root: &Path) -> Result<()> {
 fn run() -> Result<()> {
     let mut args = env::args().skip(1);
     let op = args.next().unwrap_or_else(|| "help".into());
+    if op == "cronos" {
+        let sibling = env::current_exe()?.with_file_name("cronos");
+        let mut cmd = if sibling.is_file() {
+            Command::new(sibling)
+        } else {
+            Command::new("cronos")
+        };
+        return Err(cmd
+            .args(args)
+            .env("RAIDEN_EXE", env::current_exe()?)
+            .env("RAIDEN_CONFIG_DIR", config::directory()?)
+            .exec())
+        .context("cannot run cronos");
+    }
     let control = match op.as_str() {
         "network" => Some(connectivity::Control::Network),
         "bluetooth" => Some(connectivity::Control::Bluetooth),

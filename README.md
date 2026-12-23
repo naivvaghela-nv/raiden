@@ -35,6 +35,7 @@ raiden apps
 | `raiden panel` | Open controls. Press Tab to switch to applications. |
 | `raiden term` | Open an isolated [Nushell](https://www.nushell.sh/) session. Type `exit` to return. |
 | `raiden reload` | Validate and reload the running Raiden bar. |
+| [`raiden doctor`](docs/doctor.md) | Check the profile, desktop, services and recovery options. Add `--json` for scripts. |
 | `raiden status` | Check which desktop configuration is selected. |
 
 ## Make it yours

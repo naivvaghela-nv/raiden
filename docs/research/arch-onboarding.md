@@ -47,7 +47,7 @@ First-person accounts vary. [JeffTP](https://jefftp.com/i-use-arch-btw/) emphasi
 
 ## What this suggests for Raiden
 
-**First priority, a read-only `raiden doctor` command.** This is a proposal. It should work from a TTY even when the desktop fails to open.
+**First priority, a read-only `raiden doctor` command.** [The first version is now available](../doctor.md). It should work from a TTY even when the desktop fails to open.
 
 - Check whether a session exists, whether the configured launcher and terminal are available, and which bar owns the visible layer. Explain which checks need a live desktop.
 - Tell users whether networking, audio and notification tools are installed, running and reachable. Identify which component is missing. Keep raw logs and personal paths local.

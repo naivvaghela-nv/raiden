@@ -1,4 +1,5 @@
 mod config;
+mod doctor;
 mod search;
 mod session;
 mod ui;
@@ -15,6 +16,7 @@ const USAGE: &str = "Raiden • Wayland desktop shell
 
   raiden switch   Use Raiden for the bar, launcher and new Kitty sessions
   raiden restore  Bring back the previous desktop and Kitty shell
+  raiden doctor   Diagnose this desktop without changing it (optional --json)
   raiden status   Show the configured desktop
   raiden init     Create missing configuration files, preserving edits
   raiden check    Validate the launcher and Ironbar configuration
@@ -64,6 +66,15 @@ fn check(root: &Path) -> Result<()> {
 fn run() -> Result<()> {
     let mut args = env::args().skip(1);
     let op = args.next().unwrap_or_else(|| "help".into());
+    if op == "doctor" {
+        let json = match args.next().as_deref() {
+            None => false,
+            Some("--json") => true,
+            _ => bail!("usage: raiden doctor [--json]"),
+        };
+        ensure!(args.next().is_none(), "usage: raiden doctor [--json]");
+        return doctor::run(&config::directory()?, json);
+    }
     if matches!(op.as_str(), "switch" | "restore" | "status") {
         let dry = match args.next().as_deref() {
             None => false,

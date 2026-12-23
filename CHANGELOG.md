@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added read-only desktop diagnostics with text and JSON output.
+
 - Added `raiden switch`, `raiden restore` and `raiden status` for compatible Hyprland desktops. Both modifying commands have a dry run.
 - Added profile backups, validation and rollback around bar handoff.
 - Separated installation, customization, recovery and contributor documentation.

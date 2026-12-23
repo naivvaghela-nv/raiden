@@ -10,10 +10,10 @@ with TemporaryDirectory() as profile:
     copytree("config/nushell", folder)
     result = run([
         "nu", "--config-home", folder, "--config", folder / "config.nu", "-c",
-        """[ "gti status" "git statsu" "cs 'my files'" "sl" "cd.." "cargo buidl" "raiden doctro" "git status" "gti status; echo bad" ]
+        """[ "gti status" "git statsu" "cs 'my files'" "sl" "cd.." "cargo buidl" "raiden doctro" "raiden netwrok status" "raiden bluetooh" "git status" "gti status; echo bad" ]
            | each {|line| rd suggest $line } | to json -r"""
     ], capture_output=True, text=True, check=True)
     actual = json.loads(result.stdout)
     assert actual == ["git status", "git status", "cd 'my files'", "ls", "cd ..",
-                      "cargo build", "raiden doctor", "", ""], actual
+                      "cargo build", "raiden doctor", "raiden network status", "raiden bluetooth", "", ""], actual
     print("Nushell corrections passed")

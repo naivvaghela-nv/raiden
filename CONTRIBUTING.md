@@ -6,7 +6,7 @@ Start with the [architecture guide](docs/development/architecture.md). Use the [
 
 1. Follow the [build instructions](docs/install.md) and create a branch from `main`.
 2. Keep one subject per commit. Include its tests and documentation with it.
-3. Run `scripts/check` at the repository root. It checks formatting, Clippy, unit tests, the isolated switch test and a release build.
+3. Run `scripts/check` at the repository root. It checks formatting, Clippy, unit tests, the isolated switch test and a release build. For the Nushell profile, also run `python3 tests/corrections.py` and `python3 tests/controls.py` with Nushell and TheFuck installed.
 4. For UI changes, exercise both tabs, arrow keys, Enter, Escape and pointer dismissal in a Wayland session. Attach cropped screenshots without personal content.
 5. Explain the change, test environment and any migration or rollback steps in your pull request.
 

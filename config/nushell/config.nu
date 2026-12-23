@@ -20,6 +20,9 @@ def "rd check" [] { ^$env.RAIDEN_EXE check }
 def --env "rd config" [] { cd $env.RAIDEN_CONFIG_DIR }
 def "rd doctor" [] { ^$env.RAIDEN_EXE doctor }
 
+def "rd network" [action?: string] { ^$env.RAIDEN_EXE network ...([$action] | compact) }
+def "rd bluetooth" [action?: string] { ^$env.RAIDEN_EXE bluetooth ...([$action] | compact) }
+
 # Run TheFuck only on demand. The suggestion stays editable until Enter.
 def "rd suggest" [line: string] {
     let helper = ($nu.config-path | path dirname | path join 'correct.py')

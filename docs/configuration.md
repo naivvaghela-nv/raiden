@@ -20,6 +20,21 @@ icon = "folder-symbolic"
 command = ["dolphin"]
 ```
 
+## Network and Bluetooth
+
+Open `raiden panel` and choose **Network settings and Wi-Fi** or **Bluetooth devices**. Each opens in Kitty. You can also use these commands from a terminal or text console.
+
+| Command | Purpose |
+| --- | --- |
+| `raiden network` | Choose **Activate a connection** to join Wi-Fi or switch connections, or **Edit a connection** to manage saved profiles in [nmtui](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmtui.html). |
+| `raiden bluetooth` | Manage devices in [Bluetui](https://github.com/pythops/bluetui). If unavailable, Raiden opens the interactive BlueZ client `bluetoothctl`. Type `help` or `quit` there. |
+| `raiden network status` | Read the NetworkManager state without making an internet request. |
+| `raiden bluetooth status` | Check power on the default adapter without starting discovery. |
+
+Raiden’s Nushell shortcuts are `rd network` and `rd bluetooth`. Both accept `status`. Status checks use the same local queries as [doctor](doctor.md). They omit network and device names and addresses. Exit code 0 means the state was readable, including offline or powered off. Exit code 1 means the check failed. Interactive tools display local details and can change settings.
+
+If you use a different network manager, replace the action in `raiden.toml` with your preferred tool. Existing profiles keep their settings during `raiden init`. Back up your profile and merge the new actions from [raiden.toml](../config/raiden.toml) and shortcuts from [config.nu](../config/nushell/config.nu) to opt in.
+
 ## Terminal
 
 With [Nushell](https://www.nushell.sh/) installed, run `raiden term` in your terminal. The first control opens it in Kitty. This is an optional Nushell profile with a short prompt, fuzzy completions and separate SQLite history. Type `exit` to return to your usual shell. You can leave Zsh as your login shell.

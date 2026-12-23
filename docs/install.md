@@ -9,7 +9,9 @@ Raiden is early software. Use a regular user account and a working Hyprland sess
 | Build | `base-devel`, `git`, stable `rust` (1.89+), `gtk4` (4.16+), `gtk4-layer-shell` |
 | Bar | `ironbar` with workspaces, clock, volume, battery and notifications |
 | Audio, notifications and media | `pipewire-pulse`, `wireplumber`, `swaync`, `playerctl` |
-| Terminal | `nushell`, `kitty` |
+| Terminal | `nushell`, `kitty`, optional `thefuck` for corrections |
+| Network controls | `networkmanager` with the NetworkManager service running |
+| Bluetooth controls | `bluez`, `bluez-utils`, optional `bluetui` with the Bluetooth service running |
 | Desktop switch | Hyprland 0.57 Lua, an existing Waybar setup, Kitty, Nushell and the [supported directives](switch.md) |
 | Appearance | `ttf-jetbrains-mono-nerd` for the default icons and optional Matugen |
 

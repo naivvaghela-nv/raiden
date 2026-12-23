@@ -59,7 +59,11 @@ fn real_profiles_and_simulated_services() {
     );
     script(home, "busctl", "echo 'b true'");
     script(home, "nmcli", "echo connected");
-    script(home, "bluetoothctl", "echo 'PRIVATE_SAMPLE Powered: yes'");
+    script(
+        home,
+        "bluetoothctl",
+        "echo 'PRIVATE_SAMPLE'; echo '  Powered: yes'",
+    );
     let backup = home.join(".local/state/raiden/desktop-abc");
     fs::create_dir_all(&backup).unwrap();
     fs::write(backup.join("hyprland.lua"), "PRIVATE_SAMPLE").unwrap();
@@ -88,4 +92,55 @@ fn real_profiles_and_simulated_services() {
             .unwrap()
             .contains("PRIVATE_SAMPLE")
     );
+}
+
+#[test]
+fn connectivity_status_is_read_only_and_independent_of_the_profile() {
+    let temp = tempfile::tempdir().unwrap();
+    let home = temp.path();
+    for control in ["network", "bluetooth"] {
+        for args in [
+            vec![control],
+            vec![control, "off"],
+            vec![control, "status", "extra"],
+        ] {
+            assert!(!command(home).args(args).output().unwrap().status.success());
+        }
+    }
+
+    script(home, "busctl", "echo 'b true'");
+    script(
+        home,
+        "nmcli",
+        r#"[ "$*" = "-g STATE general" ] || exit 1
+echo disconnected"#,
+    );
+    script(
+        home,
+        "bluetoothctl",
+        r#"[ "$*" = show ] || exit 1
+echo 'Name: PRIVATE_SAMPLE Powered: yes'
+echo '   Powered: no'"#,
+    );
+    let check = |control: &str, ok: bool, message: &str| {
+        let out = command(home).args([control, "status"]).output().unwrap();
+        let text = String::from_utf8([out.stdout, out.stderr].concat()).unwrap();
+        assert_eq!(out.status.success(), ok, "{text}");
+        assert!(
+            text.contains(message) && !text.contains("PRIVATE_SAMPLE"),
+            "{text}"
+        );
+    };
+    check("network", true, "disconnected");
+    check("bluetooth", true, "Bluetooth is off");
+    script(home, "nmcli", "echo PRIVATE_SAMPLE");
+    script(home, "bluetoothctl", "echo PRIVATE_SAMPLE");
+    check("network", false, "Cannot read network state");
+    check("bluetooth", false, "No responsive adapter");
+    script(home, "busctl", "echo 'b false'");
+    check("network", false, "NetworkManager inactive");
+    check("bluetooth", false, "BlueZ inactive");
+    script(home, "busctl", "exit 1");
+    check("network", false, "System bus unavailable");
+    assert!(!home.join(".config").exists());
 }

@@ -10,6 +10,16 @@ icon = "utilities-terminal-symbolic"
 command = ["kitty", "@raiden", "term"]
 
 [[actions]]
+name = "Network settings and Wi-Fi"
+icon = "network-wireless-symbolic"
+command = ["kitty", "@raiden", "network"]
+
+[[actions]]
+name = "Bluetooth devices"
+icon = "bluetooth-symbolic"
+command = ["kitty", "@raiden", "bluetooth"]
+
+[[actions]]
 name = "Notification center"
 icon = "preferences-system-notifications-symbolic"
 command = ["swaync-client", "--toggle-panel"]

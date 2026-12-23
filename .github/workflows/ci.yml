@@ -25,3 +25,5 @@ jobs:
         run: scripts/check
       - name: Check Nushell correction rules
         run: python3 tests/corrections.py
+      - name: Check panel and Nushell device controls with simulated clients
+        run: python3 tests/controls.py

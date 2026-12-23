@@ -1,5 +1,7 @@
 mod config;
+mod connectivity;
 mod doctor;
+mod probe;
 mod search;
 mod session;
 mod ui;
@@ -14,17 +16,19 @@ use std::{
 
 const USAGE: &str = "Raiden • Wayland desktop shell
 
-  raiden switch   Use Raiden for the bar, launcher and new Kitty sessions
-  raiden restore  Bring back the previous desktop and Kitty shell
-  raiden doctor   Diagnose this desktop without changing it (optional --json)
-  raiden status   Show the configured desktop
-  raiden init     Create missing configuration files, preserving edits
-  raiden check    Validate the launcher and Ironbar configuration
-  raiden start    Run the desktop bar in the foreground
-  raiden apps     Search installed applications
-  raiden panel    Open desktop controls
-  raiden reload   Apply configuration to the running Raiden bar
-  raiden term     Start an isolated Nushell session in this terminal
+  raiden switch     Use Raiden for the bar, launcher and new Kitty sessions
+  raiden restore    Bring back the previous desktop and Kitty shell
+  raiden doctor     Diagnose this desktop without changing it (optional --json)
+  raiden network    Open nmtui (add status for a read-only report)
+  raiden bluetooth  Open Bluetui or bluetoothctl (add status for a report)
+  raiden status     Show the configured desktop
+  raiden init       Create missing configuration files, preserving edits
+  raiden check      Validate the launcher and Ironbar configuration
+  raiden start      Run the desktop bar in the foreground
+  raiden apps       Search installed applications
+  raiden panel      Open desktop controls
+  raiden reload     Apply configuration to the running Raiden bar
+  raiden term       Start an isolated Nushell session in this terminal
 
 Preview switch or restore with --dry-run. Both use the default profile.
 Set RAIDEN_CONFIG_DIR to use a different profile.";
@@ -66,6 +70,18 @@ fn check(root: &Path) -> Result<()> {
 fn run() -> Result<()> {
     let mut args = env::args().skip(1);
     let op = args.next().unwrap_or_else(|| "help".into());
+    let control = match op.as_str() {
+        "network" => Some(connectivity::Control::Network),
+        "bluetooth" => Some(connectivity::Control::Bluetooth),
+        _ => None,
+    };
+    if let Some(control) = control {
+        return match (args.next().as_deref(), args.next()) {
+            (None, None) => control.open(),
+            (Some("status"), None) => control.print_status(),
+            _ => bail!("usage: raiden {op} [status]"),
+        };
+    }
     if op == "doctor" {
         let json = match args.next().as_deref() {
             None => false,

@@ -43,6 +43,7 @@ Edit the TOML and CSS in `~/.config/raiden`. You can [reorder controls, pin apps
 
 ## Project
 
+- [Research on Arch onboarding and recovery](docs/research/arch-onboarding.md)
 - [Architecture and source map](docs/development/architecture.md)
 - [Contribution and testing guide](CONTRIBUTING.md)
 - [Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

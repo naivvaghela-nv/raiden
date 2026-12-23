@@ -84,6 +84,10 @@ impl Layout {
     pub fn fds(&self) -> impl Iterator<Item = RawFd> + '_ {
         self.panes.iter().map(|p| p.pty.as_raw_fd())
     }
+    // Ordinary input changes the display only once the shell responds.
+    pub fn needs_refresh(&self) -> bool {
+        self.last.is_empty()
+    }
     pub fn detach(&mut self) {
         self.last.clear();
         self.prefix = false;
@@ -166,6 +170,7 @@ impl Layout {
                     let p = &mut self.panes[self.focus];
                     if p.offset != 0 {
                         p.scroll(0);
+                        self.last.clear();
                     }
                     p.pty.write_all(&data[..n])?;
                 }

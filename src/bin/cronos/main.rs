@@ -130,6 +130,7 @@ fn attach(mut socket: UnixStream) -> Result<()> {
     let _raw = tty::Raw::enter()?;
     let mut buf = [0; 32768];
     let mut out = io::stdout().lock();
+    let mut checked = std::time::Instant::now();
     loop {
         let ready = tty::wait(&[0, socket.as_raw_fd()], 400)?;
         if ready[1] {
@@ -140,18 +141,21 @@ fn attach(mut socket: UnixStream) -> Result<()> {
             out.write_all(&buf[..n])?;
             out.flush()?;
         }
-        let current = tty::size();
-        if size != current {
-            size = current;
-            write_size(&mut socket, size)?
+        if checked.elapsed() >= Duration::from_millis(250) {
+            checked = std::time::Instant::now();
+            let current = tty::size();
+            if size != current {
+                size = current;
+                write_size(&mut socket, size)?
+            }
         }
         if ready[0] {
-            let n = io::stdin().read(&mut buf)?;
+            let n = io::stdin().read(&mut buf[3..])?;
             if n == 0 {
                 break;
             }
-            socket.write_all(&[b'D', (n >> 8) as u8, n as u8])?;
-            socket.write_all(&buf[..n])?;
+            buf[..3].copy_from_slice(&[b'D', (n >> 8) as u8, n as u8]);
+            socket.write_all(&buf[..n + 3])?;
         }
     }
     Ok(())
@@ -164,7 +168,7 @@ impl Drop for Endpoint {
     }
 }
 
-fn dimensions(stream: &mut UnixStream) -> io::Result<tty::Size> {
+fn dimensions(stream: &mut impl Read) -> io::Result<tty::Size> {
     let mut b = [0; 4];
     stream.read_exact(&mut b)?;
     Ok((
@@ -178,19 +182,20 @@ fn serve(root: &Path, name: &str) -> Result<()> {
     let listener = UnixListener::bind(&path)?;
     let _endpoint = Endpoint(path);
     let mut view = Layout::new()?;
-    let mut client: Option<UnixStream> = None;
+    let mut client: Option<io::BufReader<UnixStream>> = None;
     let mut buf = [0; 32768];
     println!("ready");
     io::stdout().flush()?;
     while !view.empty() {
         let mut fds = vec![
             listener.as_raw_fd(),
-            client.as_ref().map_or(-1, AsRawFd::as_raw_fd),
+            client.as_ref().map_or(-1, |s| s.get_ref().as_raw_fd()),
         ];
         fds.extend(view.fds());
-        let ready = tty::wait(&fds, -1)?;
+        let buffered = client.as_ref().is_some_and(|s| !s.buffer().is_empty());
+        let ready = tty::wait(&fds, if buffered { 0 } else { -1 })?;
         let mut update = view.read(&ready[2..], &mut buf);
-        if ready[1]
+        if (ready[1] || buffered)
             && let Some(socket) = client.as_mut()
         {
             let mut read = || -> Result<bool> {
@@ -215,7 +220,7 @@ fn serve(root: &Path, name: &str) -> Result<()> {
                 client = None;
                 view.detach();
             }
-            update = true;
+            update |= view.needs_refresh();
         }
         if ready[0] {
             let (mut socket, _) = listener.accept()?;
@@ -230,7 +235,7 @@ fn serve(root: &Path, name: &str) -> Result<()> {
                             && socket.write_all(b"+").is_ok()
                         {
                             view.resize(size);
-                            client = Some(socket);
+                            client = Some(io::BufReader::new(socket));
                             update = true;
                         }
                     }
@@ -243,7 +248,7 @@ fn serve(root: &Path, name: &str) -> Result<()> {
         if update
             && let Some(socket) = client.as_mut()
             && !view.empty()
-            && view.render(socket).is_err()
+            && view.render(socket.get_mut()).is_err()
         {
             client = None;
             view.detach();

@@ -20,3 +20,9 @@ Use `raiden cronos list` from a second terminal, then `raiden cronos attach demo
 This Linux implementation follows the [original Cronos project](https://github.com/naivvaghela-nv/terminal-multiplexer). Each Rust session has a private socket under the user's runtime directory, with one attached client at a time. It supports eight panes, 1,000 scrollback lines per pane and a 200 × 600 cell viewport. Detached sessions block on activity. The parser tracks terminal cells and the renderer sends changed rows. Colors follow the terminal’s ANSI palette.
 
 The Rust and C editions use separate sockets. Existing C sessions stay with their original client. Terminal applications requiring graphics protocols, mouse reporting or extended keyboard events may work better in plain Kitty. Closing a terminal leaves its session running until the last pane exits, the session is killed or the OS ends user processes.
+
+## Measuring changes
+
+Build the original C checkout and this project in release mode. Pass the path to the original checkout to `python3 scripts/bench-cronos.py` for empty session listing and `python3 scripts/bench-panes.py` for split-pane command latency. Both scripts create their own runtime directories and start a private copy of the C daemon. The pane test measures the first matching result and bytes read up to that point, including terminal control sequences. Run several trials on the same machine. Shell, scheduler and terminal dimensions affect results.
+
+Named task commands (`run`, `status`, `logs` and reruns) still require the original C client. A detached shell can keep a foreground build running in this release.

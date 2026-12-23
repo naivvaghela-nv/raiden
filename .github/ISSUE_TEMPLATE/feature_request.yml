@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a way to improve a desktop workflow.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the steps you take today and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would a good result look like?
+      description: Include any keyboard, accessibility or performance requirements.
+    validations:
+      required: true

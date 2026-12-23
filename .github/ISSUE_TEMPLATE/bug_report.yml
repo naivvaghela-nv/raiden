@@ -1,0 +1,35 @@
+name: Bug report
+description: Describe a reproducible problem in Raiden.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Keep personal files, credentials and shell history private. See SECURITY.md for sensitive reports.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected component
+      options:
+        - Desktop switch or recovery
+        - Bar
+        - Launcher and controls
+        - Terminal
+        - Themes
+        - Build or installation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Raiden commit and relevant package versions
+      placeholder: Raiden commit, compositor, GTK, Ironbar or Nushell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce it?
+      description: Include the command, what you expected, what happened and any redacted error.
+    validations:
+      required: true

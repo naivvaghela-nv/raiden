@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+cargo fmt --check
+rustfmt --edition 2024 --check tests/fixtures/bar.rs
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo build --release --locked

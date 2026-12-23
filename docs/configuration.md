@@ -20,6 +20,10 @@ icon = "folder-symbolic"
 command = ["dolphin"]
 ```
 
+## Files
+
+**Files** opens [Yazi](https://yazi-rs.github.io/) in Kitty. Use `raiden files` or `rd files` to stay in your current terminal. Press `q` to return. Yazi reads its isolated profile from the `yazi` subdirectory of your Raiden profile. Reorder or remove `@files` in favorites to customize the shortcut. Other applications keep their system file associations.
+
 ## Network and Bluetooth
 
 Open `raiden panel` and choose **Network settings and Wi-Fi** or **Bluetooth devices**. The native GTK windows also open directly with `raiden network panel` and `raiden bluetooth panel`. Press Escape to close. Choose **Advanced** to open the terminal manager in Kitty.

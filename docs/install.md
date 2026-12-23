@@ -9,6 +9,7 @@ Raiden is early software. Use a regular user account and a working Hyprland sess
 | Build | `base-devel`, `git`, stable `rust` (1.89+), `gtk4` (4.16+), `gtk4-layer-shell` |
 | Bar | `ironbar` with workspaces, clock, volume, battery and notifications |
 | Audio, notifications and media | `pipewire-pulse`, `wireplumber`, `swaync`, `playerctl` |
+| Files | `yazi` and `kitty` for the launcher action |
 | Terminal | `nushell`, `kitty`, optional `thefuck` for corrections |
 | Network controls | `networkmanager` with NetworkManager running, `kitty` for Wi-Fi credential prompts and advanced controls |
 | Bluetooth controls | `bluez`, `bluez-utils`, the Bluetooth service, a pairing agent and optional `bluetui` |

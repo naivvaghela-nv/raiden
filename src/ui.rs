@@ -73,6 +73,17 @@ fn applications(favorites: &[String]) -> Vec<Item> {
             )
         })
         .collect();
+    if let Some(priority) = favorites.iter().position(|v| v == "@files") {
+        entries.push((
+            priority,
+            Item {
+                title: "Files".into(),
+                key: "files yazi file manager".into(),
+                icon: Some(gio::ThemedIcon::new("system-file-manager-symbolic").upcast()),
+                target: Target::Action(vec!["kitty".into(), "@raiden".into(), "files".into()]),
+            },
+        ));
+    }
     entries.sort_by(|(a, one), (b, two)| a.cmp(b).then_with(|| one.key.cmp(&two.key)));
     entries.into_iter().map(|(_, item)| item).collect()
 }

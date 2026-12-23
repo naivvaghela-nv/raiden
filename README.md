@@ -6,6 +6,10 @@ A configurable Rust desktop shell for Arch Linux and Hyprland. Raiden uses [Iron
 | --- | --- |
 | ![Raiden controls with golden accents](docs/default.png) | ![Raiden controls with a mint palette](docs/mint.png) |
 
+## Switch an existing desktop
+
+After installing Raiden and initializing a profile, run `raiden switch` to change the bar, launcher and new Kitty sessions. Preview with `raiden switch --dry-run` and undo with `raiden restore`. See the [supported Hyprland layout and recovery guide](docs/switch.md).
+
 ## Try it
 
 Build with stable Rust (1.89 or newer), Cargo, a system linker, pkg-config, GTK 4.16+ and gtk4-layer-shell. Install Ironbar with the clock, workspaces, battery, volume and notifications modules. The examples use JetBrainsMono Nerd Font, PipeWire with PulseAudio compatibility and SwayNC.

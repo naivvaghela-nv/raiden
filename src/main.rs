@@ -1,5 +1,6 @@
 mod config;
 mod search;
+mod session;
 mod ui;
 
 use anyhow::{Context, Result, bail, ensure};
@@ -12,6 +13,9 @@ use std::{
 
 const USAGE: &str = "Raiden • Wayland desktop shell
 
+  raiden switch   Use Raiden for the bar, launcher and new Kitty sessions
+  raiden restore  Bring back the previous desktop and Kitty shell
+  raiden status   Show the configured desktop
   raiden init     Create missing configuration files, preserving edits
   raiden check    Validate the launcher and Ironbar configuration
   raiden start    Run the desktop bar in the foreground
@@ -20,6 +24,7 @@ const USAGE: &str = "Raiden • Wayland desktop shell
   raiden reload   Apply configuration to the running Raiden bar
   raiden term     Start an isolated Nushell session in this terminal
 
+Preview switch or restore with --dry-run. Both use the default profile.
 Set RAIDEN_CONFIG_DIR to use a different profile.";
 
 fn command(program: &str, root: &Path) -> Result<Command> {
@@ -59,6 +64,15 @@ fn check(root: &Path) -> Result<()> {
 fn run() -> Result<()> {
     let mut args = env::args().skip(1);
     let op = args.next().unwrap_or_else(|| "help".into());
+    if matches!(op.as_str(), "switch" | "restore" | "status") {
+        let dry = match args.next().as_deref() {
+            None => false,
+            Some("--dry-run") if op != "status" => true,
+            _ => bail!("unexpected option\n{USAGE}"),
+        };
+        ensure!(args.next().is_none(), "too many arguments");
+        return session::run(&op, dry);
+    }
     ensure!(args.next().is_none(), "expected one command\n{USAGE}");
     match op.as_str() {
         "-h" | "--help" | "help" => {

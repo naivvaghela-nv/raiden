@@ -33,7 +33,7 @@ raiden apps
 | `raiden start` | Run the [Ironbar](https://github.com/JakeStanger/ironbar) desktop bar in the foreground. Stop with Ctrl+C. |
 | `raiden apps` | Search installed apps. Try `ffx` for Firefox. |
 | `raiden panel` | Open controls. Press Tab to switch to applications. |
-| `raiden term` | Open an isolated [Nushell](https://www.nushell.sh/) session. Type `exit` to return. |
+| `raiden term` | Open an isolated [Nushell](https://www.nushell.sh/) session. Use [`fuck` or `rd fix`](docs/configuration.md#command-correction) to edit a typo. Type `exit` to return. |
 | `raiden reload` | Validate and reload the running Raiden bar. |
 | [`raiden doctor`](docs/doctor.md) | Check the profile, desktop, services and recovery options. Add `--json` for scripts. |
 | `raiden status` | Check which desktop configuration is selected. |

@@ -13,6 +13,10 @@ const FILES: &[(&str, &str)] = &[
     ("bar.css", include_str!("../config/bar.css")),
     ("launcher.css", include_str!("../config/launcher.css")),
     (
+        "nushell/correct.py",
+        include_str!("../config/nushell/correct.py"),
+    ),
+    (
         "nushell/config.nu",
         include_str!("../config/nushell/config.nu"),
     ),

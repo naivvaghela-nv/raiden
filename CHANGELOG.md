@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added editable TheFuck corrections to Raiden’s Nushell profile.
+
 - Added read-only desktop diagnostics with text and JSON output.
 
 - Added `raiden switch`, `raiden restore` and `raiden status` for compatible Hyprland desktops. Both modifying commands have a dry run.

@@ -26,6 +26,16 @@ With [Nushell](https://www.nushell.sh/) installed, run `raiden term` in your ter
 
 Inside the profile, use `rd apps`, `rd panel`, `rd check` or `rd reload`. Use `rd config` to change into the current profile directory. Keep any local history files out of version control.
 
+### Command correction
+
+Raiden uses selected [TheFuck](https://github.com/nvbn/thefuck) rules and its spelling matcher in Nushell. On Arch, install `thefuck` and `nushell` during a full upgrade. Run `raiden init` to create missing files. Existing users can merge the correction section from [config.nu](../config/nushell/config.nu) into their profile after backing it up. Start a new `raiden term` session.
+
+1. Try `gti --version`. Unknown commands can show a spelling hint.
+2. Type `fuck` or `rd fix`. The replacement appears on the editable command line.
+3. Review it and press Enter to run it, or Ctrl+C to cancel.
+
+The helper checks the previous command from the current session. It preserves arguments and handles common executable typos, Git, Cargo and Raiden subcommands, `cs`, `sl` and `cd..`. It skips multiline commands, pipelines and redirects. It never runs the input to capture errors or automatically accepts a suggestion. This is a limited adapter. Rules that require replaying a failed command are excluded. To disable it, remove the correction section of your Raiden profile or restore your prior copy.
+
 ## Customize
 
 Raiden reads `$XDG_CONFIG_HOME/raiden`, normally `~/.config/raiden`. Set `RAIDEN_CONFIG_DIR` to try a separate profile. Run `raiden init` to create missing files. It preserves edits to existing files.

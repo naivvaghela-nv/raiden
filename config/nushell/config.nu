@@ -7,7 +7,7 @@ $env.config.completions.algorithm = 'fuzzy'
 $env.PROMPT_COMMAND = {||
     let color = if $env.LAST_EXIT_CODE == 0 { ansi yellow_bold } else { ansi red_bold }
     let place = if $env.PWD == $nu.home-dir { '~' } else { $env.PWD | path basename }
-    $"($color) (ansi reset)($place) "
+    $"($color)($place)(ansi reset) "
 }
 $env.PROMPT_COMMAND_RIGHT = {|| "" }
 $env.PROMPT_INDICATOR = "› "

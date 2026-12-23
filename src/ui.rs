@@ -395,7 +395,6 @@ pub fn open(root: &Path, settings: Settings, panel: bool) -> Result<()> {
     status.set_hexpand(true);
     status.set_xalign(0.0);
     footer.append(&status);
-    footer.append(&label("  Raiden", "brand"));
     card.append(&footer);
     window.set_child(Some(&card));
 

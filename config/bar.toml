@@ -12,7 +12,7 @@ class = "launch"
 
 [[start.bar]]
 type = "button"
-label = "  Raiden"
+label = ""
 on_click = '!"$RAIDEN_EXE" apps'
 
 [[start]]

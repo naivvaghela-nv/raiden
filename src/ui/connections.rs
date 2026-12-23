@@ -191,7 +191,7 @@ fn build(control: Control) -> Rc<Panel> {
         Control::Bluetooth => ("Bluetooth", "bluetooth-symbolic", "bluetooth"),
     };
     let window = Window::builder()
-        .title(format!("{title} — Raiden"))
+        .title(title)
         .resizable(false)
         .decorated(false)
         .build();

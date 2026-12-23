@@ -40,7 +40,7 @@ pub struct Action {
 }
 
 impl Settings {
-    fn parse(source: &str) -> Result<Self> {
+    pub(crate) fn parse(source: &str) -> Result<Self> {
         let settings: Self = toml::from_str(source)?;
         ensure!(
             (320..=1400).contains(&settings.width),

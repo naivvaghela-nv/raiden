@@ -1,4 +1,5 @@
 pub mod connections;
+pub mod settings;
 use crate::{config::Settings, search};
 use anyhow::{Context, Result, ensure};
 use gtk::{
@@ -73,16 +74,33 @@ fn applications(favorites: &[String]) -> Vec<Item> {
             )
         })
         .collect();
-    if let Some(priority) = favorites.iter().position(|v| v == "@files") {
-        entries.push((
-            priority,
-            Item {
-                title: "Files".into(),
-                key: "files yazi file manager".into(),
-                icon: Some(gio::ThemedIcon::new("system-file-manager-symbolic").upcast()),
-                target: Target::Action(vec!["kitty".into(), "@raiden".into(), "files".into()]),
-            },
-        ));
+    for (id, title, key, icon, command) in [
+        (
+            "@files",
+            "Files",
+            "files yazi file manager",
+            "system-file-manager-symbolic",
+            vec!["kitty", "@raiden", "files"],
+        ),
+        (
+            "@settings",
+            "Settings",
+            "settings preferences wallpaper sound",
+            "preferences-system-symbolic",
+            vec!["@raiden", "settings"],
+        ),
+    ] {
+        if let Some(priority) = favorites.iter().position(|v| v == id) {
+            entries.push((
+                priority,
+                Item {
+                    title: title.into(),
+                    key: key.into(),
+                    icon: Some(gio::ThemedIcon::new(icon).upcast()),
+                    target: Target::Action(command.into_iter().map(str::to_owned).collect()),
+                },
+            ));
+        }
     }
     entries.sort_by(|(a, one), (b, two)| a.cmp(b).then_with(|| one.key.cmp(&two.key)));
     entries.into_iter().map(|(_, item)| item).collect()

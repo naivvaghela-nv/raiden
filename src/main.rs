@@ -29,6 +29,7 @@ const USAGE: &str = "Raiden • Wayland desktop shell
   raiden apps       Search installed applications
   raiden panel      Open desktop controls
   raiden reload     Apply configuration to the running Raiden bar
+  raiden settings   Open desktop preferences
   raiden files      Open Yazi in this terminal
   raiden term       Start an isolated Nushell session in this terminal
 
@@ -143,6 +144,7 @@ fn run() -> Result<()> {
             Err(Command::new("ironbar").arg("reload").exec()).context("cannot reload ironbar")
         }
         "apps" | "panel" => ui::open(&root, config::Settings::load(&root)?, op == "panel"),
+        "settings" => ui::settings::open(&root),
         "files" => Err(command("yazi", &root)?
             .env("YAZI_CONFIG_HOME", root.join("yazi"))
             .exec())

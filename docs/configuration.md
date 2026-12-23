@@ -20,6 +20,12 @@ icon = "folder-symbolic"
 command = ["dolphin"]
 ```
 
+## Settings
+
+Open **Settings** from the launcher, controls or `rd settings`. Choose an image to run your executable `$XDG_CONFIG_HOME/hypr/apply-theme.sh` wallpaper hook with one local file path. This hook must be installed separately and should run Matugen. The audio buttons use WirePlumber to change the default device by five percentage points or toggle mute.
+
+Set a launcher width and row count, then save. The editor preserves TOML comments, makes a `raiden.toml.before-*` backup next to the profile and refuses stale edits. To undo, restore the matching backup to `raiden.toml` and reopen the launcher.
+
 ## Files
 
 **Files** opens [Yazi](https://yazi-rs.github.io/) in Kitty. Use `raiden files` or `rd files` to stay in your current terminal. Press `q` to return. Yazi reads its isolated profile from the `yazi` subdirectory of your Raiden profile. Reorder or remove `@files` in favorites to customize the shortcut. Other applications keep their system file associations.

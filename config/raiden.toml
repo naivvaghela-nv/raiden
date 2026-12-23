@@ -1,5 +1,5 @@
 # Order your installed favorites by desktop file ID. Missing apps are skipped.
-favorites = ["kitty.desktop", "firefox.desktop", "@files", "code.desktop", "org.gnome.TextEditor.desktop"]
+favorites = ["kitty.desktop", "firefox.desktop", "@files", "@settings", "code.desktop", "org.gnome.TextEditor.desktop"]
 width = 560
 rows = 6
 
@@ -8,6 +8,11 @@ rows = 6
 name = "Open terminal"
 icon = "utilities-terminal-symbolic"
 command = ["kitty", "@raiden", "term"]
+
+[[actions]]
+name = "Settings"
+icon = "preferences-system-symbolic"
+command = ["@raiden", "settings"]
 
 [[actions]]
 name = "Files"

@@ -1,5 +1,6 @@
 mod config;
 mod connectivity;
+mod devices;
 mod doctor;
 mod probe;
 mod search;
@@ -19,8 +20,8 @@ const USAGE: &str = "Raiden • Wayland desktop shell
   raiden switch     Use Raiden for the bar, launcher and new Kitty sessions
   raiden restore    Bring back the previous desktop and Kitty shell
   raiden doctor     Diagnose this desktop without changing it (optional --json)
-  raiden network    Open nmtui (add status for a read-only report)
-  raiden bluetooth  Open Bluetui or bluetoothctl (add status for a report)
+  raiden network    Open nmtui, or add panel for Wi-Fi controls or status for a report
+  raiden bluetooth  Open Bluetui or bluetoothctl, or add panel or status
   raiden status     Show the configured desktop
   raiden init       Create missing configuration files, preserving edits
   raiden check      Validate the launcher and Ironbar configuration
@@ -79,7 +80,8 @@ fn run() -> Result<()> {
         return match (args.next().as_deref(), args.next()) {
             (None, None) => control.open(),
             (Some("status"), None) => control.print_status(),
-            _ => bail!("usage: raiden {op} [status]"),
+            (Some("panel"), None) => ui::connections::open(&config::directory()?, control),
+            _ => bail!("usage: raiden {op} [status|panel]"),
         };
     }
     if op == "doctor" {

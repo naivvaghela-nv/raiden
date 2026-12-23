@@ -38,7 +38,7 @@ with TemporaryDirectory() as tmp:
     for control, name in [("network", "nmtui"), ("bluetooth", "bluetoothctl"),
                           ("bluetooth", "bluetui")]:
         client(name)
-        assert any(a["command"] == ["kitty", "@raiden", control] for a in actions)
+        assert any(a["command"] == ["@raiden", control, "panel"] for a in actions)
         verify([binary, control], name)
         verify([nu, "--config-home", config, "--config", config / "config.nu",
                 "-c", f"rd {control}"], name)

@@ -21,7 +21,7 @@ pub(crate) fn probe(program: &str, args: &[&str]) -> Option<String> {
     let out = Command::new("/usr/bin/timeout")
         .args(["-k", "1s", "2s", program])
         .args(args)
-        .env("LC_ALL", "C")
+        .env("LC_ALL", if program == "nmcli" { "C.UTF-8" } else { "C" })
         .env("IRONBAR_FILE_LOG", "false")
         .stdin(Stdio::null())
         .stderr(Stdio::null())

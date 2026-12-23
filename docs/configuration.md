@@ -22,7 +22,14 @@ command = ["dolphin"]
 
 ## Network and Bluetooth
 
-Open `raiden panel` and choose **Network settings and Wi-Fi** or **Bluetooth devices**. Each opens in Kitty. You can also use these commands from a terminal or text console.
+Open `raiden panel` and choose **Network settings and Wi-Fi** or **Bluetooth devices**. The native GTK windows also open directly with `raiden network panel` and `raiden bluetooth panel`. Press Escape to close. Choose **Advanced** to open the terminal manager in Kitty.
+
+The windows read local state every five seconds while open. **Scan** requests a Wi-Fi rescan or eight seconds of Bluetooth discovery on powered adapters. Scanning is manual. A confirmation dialog defaults to Cancel before changing a connection or pairing. The panel displays nearby names and partial device addresses. Avoid sharing screenshots containing private details.
+
+- **Wi-Fi** shows signal strength, security and a suffix to distinguish access points with the same name. **Connect** starts NetworkManager’s `nmcli --ask` in Kitty for the selected access point. Complete any credential prompts there. Raiden never handles the password. **Disconnect** takes the selected Wi-Fi interface offline. Use **Advanced** for hidden networks, saved profiles, Ethernet and more complex settings.
+- **Bluetooth** reads devices directly from BlueZ. Select **Pair** and verify any code with your system’s [Bluetooth pairing agent](https://bluez.readthedocs.io/en/latest/device-api/). You may need to select **Connect** after pairing. If no agent is running, use **Advanced** for pairing. Closing the window does not undo a submitted request.
+
+The terminal commands remain available from a text console.
 
 | Command | Purpose |
 | --- | --- |
@@ -31,9 +38,9 @@ Open `raiden panel` and choose **Network settings and Wi-Fi** or **Bluetooth dev
 | `raiden network status` | Read the NetworkManager state without making an internet request. |
 | `raiden bluetooth status` | Check power on the default adapter without starting discovery. |
 
-Raiden’s Nushell shortcuts are `rd network` and `rd bluetooth`. Both accept `status`. Status checks use the same local queries as [doctor](doctor.md). They omit network and device names and addresses. Exit code 0 means the state was readable, including offline or powered off. Exit code 1 means the check failed. Interactive tools display local details and can change settings.
+Raiden’s Nushell shortcuts are `rd network` and `rd bluetooth`. Both accept `status` or `panel`. Status checks use the same local queries as [doctor](doctor.md). They omit network and device names and addresses. Exit code 0 means the state was readable, including offline or powered off. Exit code 1 means the check failed. Interactive tools display local details and can change settings.
 
-If you use a different network manager, replace the action in `raiden.toml` with your preferred tool. Existing profiles keep their settings during `raiden init`. Back up your profile and merge the new actions from [raiden.toml](../config/raiden.toml) and shortcuts from [config.nu](../config/nushell/config.nu) to opt in.
+If you use a different network manager, replace the action in `raiden.toml` with your preferred tool. Existing profiles keep their settings during `raiden init`. Back up your profile and merge the new actions from [raiden.toml](../config/raiden.toml) and the connection styles at the end of [launcher.css](../config/launcher.css). Merge the shortcuts from [config.nu](../config/nushell/config.nu) if your profile lacks them.
 
 ## Terminal
 

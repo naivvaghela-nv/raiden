@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added native GTK Wi-Fi and Bluetooth panels with live status, explicit discovery and confirmation before connection changes.
 - Added network and Bluetooth controls to the panel, CLI and Nushell, with read-only status checks.
 - Added editable TheFuck corrections to Raiden’s Nushell profile.
 - Added read-only desktop diagnostics with text and JSON output.

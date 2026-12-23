@@ -62,3 +62,22 @@ window.raiden {
 }
 .raiden .count, .raiden .footer { font-size: 12px; color: var(--rd-muted); }
 .raiden .failure { color: var(--rd-alert); }
+
+/* Native connection windows share the launcher's Matugen palette. */
+window.raiden.connections { background: transparent; }
+.connections .card { box-shadow: none; }
+.connections .header .brand { font-size: 19px; }
+.connections .connection-action {
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: var(--rd-surface);
+    color: var(--rd-accent);
+}
+.connections .active .connection-action { background-color: var(--rd-base); }
+.connections .connection-action:hover, .connections button:focus-visible {
+    color: var(--rd-ink);
+    background-color: var(--rd-accent);
+}
+.connections button:disabled { opacity: 0.45; }

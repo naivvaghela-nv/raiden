@@ -1,3 +1,4 @@
+pub mod connections;
 use crate::{config::Settings, search};
 use anyhow::{Context, Result, ensure};
 use gtk::{

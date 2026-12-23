@@ -32,7 +32,9 @@ raiden apps
 | --- | --- |
 | `raiden start` | Run the [Ironbar](https://github.com/JakeStanger/ironbar) desktop bar in the foreground. Stop with Ctrl+C. |
 | `raiden apps` | Search installed apps. Try `ffx` for Firefox. |
-| `raiden panel` | Open controls. Press Tab to switch to applications. |
+| `raiden panel` | Open controls, including native Wi-Fi and Bluetooth panels. Press Tab to switch to applications. |
+| `raiden network panel` | View nearby Wi-Fi access points, request a scan, connect or disconnect. |
+| `raiden bluetooth panel` | View known devices, request discovery, pair, connect or disconnect. |
 | [`raiden network`](docs/configuration.md#network-and-bluetooth) | Manage connections in nmtui. Use `raiden network status` for a read-only check. |
 | [`raiden bluetooth`](docs/configuration.md#network-and-bluetooth) | Manage devices in Bluetui or bluetoothctl. Use `raiden bluetooth status` to check adapter power. |
 | `raiden term` | Open an isolated [Nushell](https://www.nushell.sh/) session. Use [`fuck` or `rd fix`](docs/configuration.md#command-correction) to edit a typo. Type `exit` to return. |

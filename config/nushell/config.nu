@@ -5,7 +5,7 @@ $env.config.history.file_format = 'sqlite'
 $env.config.history.isolation = true
 $env.config.completions.algorithm = 'fuzzy'
 $env.PROMPT_COMMAND = {||
-    let color = if $env.LAST_EXIT_CODE == 0 { ansi yellow_bold } else { ansi red_bold }
+    let color = if $env.LAST_EXIT_CODE == 0 { ansi magenta_bold } else { ansi red_bold }
     let place = if $env.PWD == $nu.home-dir { '~' } else { $env.PWD | path basename }
     $"($color)($place)(ansi reset) "
 }

@@ -318,7 +318,7 @@ fn label(text: &str, class: &str) -> Label {
     label
 }
 
-fn style(path: &Path) -> Result<()> {
+fn style(path: &Path) -> Result<gio::FileMonitor> {
     let provider = gtk::CssProvider::new();
     let errors = Rc::new(RefCell::new(Vec::new()));
     let report = errors.clone();
@@ -333,7 +333,32 @@ fn style(path: &Path) -> Result<()> {
         &provider,
         gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
     );
-    Ok(())
+    // Matugen can replace the palette atomically. Monitor the parent so
+    // replacement and subsequent changes reach the same open window.
+    let folder = path.parent().context("no profile directory")?;
+    let palette = gio::File::for_path(folder.join("palette.css"));
+    let monitor = gio::File::for_path(folder)
+        .monitor_directory(gio::FileMonitorFlags::WATCH_MOVES, gio::Cancellable::NONE)?;
+    let css = path.to_owned();
+    let pending = Rc::new(Cell::new(false));
+    monitor.connect_changed(move |_, file, other, _| {
+        if (file.equal(&palette) || other.is_some_and(|f| f.equal(&palette)))
+            && !pending.replace(true)
+        {
+            let (provider, css, pending, errors) = (
+                provider.clone(),
+                css.clone(),
+                pending.clone(),
+                errors.clone(),
+            );
+            glib::timeout_add_local_once(std::time::Duration::from_millis(100), move || {
+                pending.set(false);
+                errors.borrow_mut().clear();
+                provider.load_from_path(&css);
+            });
+        }
+    });
+    Ok(monitor)
 }
 
 pub fn open(root: &Path, settings: Settings, panel: bool) -> Result<()> {
@@ -342,7 +367,7 @@ pub fn open(root: &Path, settings: Settings, panel: bool) -> Result<()> {
         gtk4_layer_shell::is_supported(),
         "this compositor must support wlr-layer-shell"
     );
-    style(&root.join("launcher.css"))?;
+    let _palette = style(&root.join("launcher.css"))?;
 
     let window = Window::new();
     window.init_layer_shell();

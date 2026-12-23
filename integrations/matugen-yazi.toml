@@ -1,0 +1,14 @@
+[mgr]
+cwd = { fg = "{{colors.primary.default.hex}}", bold = true }
+border_style = { fg = "{{colors.outline_variant.default.hex}}" }
+find_keyword = { fg = "{{colors.tertiary.default.hex}}", bold = true }
+marker_selected = { fg = "{{colors.primary.default.hex}}", bg = "{{colors.primary.default.hex}}" }
+
+[indicator]
+parent = { fg = "{{colors.on_surface.default.hex}}", bg = "{{colors.surface_container_high.default.hex}}" }
+current = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}", bold = true }
+preview = { fg = "{{colors.on_surface.default.hex}}", bg = "{{colors.surface_container_high.default.hex}}" }
+
+[mode]
+normal_main = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}", bold = true }
+normal_alt = { fg = "{{colors.primary.default.hex}}", bg = "{{colors.surface_container_high.default.hex}}" }

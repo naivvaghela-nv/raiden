@@ -79,15 +79,11 @@ Launcher changes apply the next time it opens. Keep the bar name `raiden`. Run `
 
 ## Optional Matugen colors
 
-Back up your palette before enabling automatic generation. Copy [matugen.css](../integrations/matugen.css) to `~/.config/matugen/templates/raiden.css` and add this entry to your Matugen config.
+Back up your Matugen config, palette and existing Yazi theme. Copy [matugen.css](../integrations/matugen.css) and [matugen-yazi.toml](../integrations/matugen-yazi.toml) to `~/.config/matugen/templates/raiden.css` and `raiden-yazi.toml` respectively. Create `~/.config/raiden/yazi` and merge [these entries](../integrations/matugen.toml) into your Matugen config once.
 
-```toml
-[templates.raiden]
-input_path = "~/.config/matugen/templates/raiden.css"
-output_path = "~/.config/raiden/palette.css"
-```
+Run your usual wallpaper workflow. Open GTK windows watch the generated palette. The post-hook touches the main bar stylesheet so Ironbar sees the change to its import. Yazi reads its generated theme when launched. Terminal tools inherit the terminal palette. Map Kitty color 5 and 13 to Matugen primary, and 1 and 9 to error for the Nushell prompt. Reload Kitty colors in your wallpaper hook. Third-party programs that draw fixed colors can override those defaults.
 
-Generate your theme as usual. Reopen the launcher and restart the bar with Ctrl+C and `raiden start`. Ironbar 0.19.1 watches the main stylesheet and can miss changes to an imported palette on reload. To revert, remove the template entry and restore your saved palette.
+To revert, restore your Matugen config, palette and any saved Yazi theme. Touch `bar.css` and restart terminal programs for the changes to appear.
 
 ## Optional Hyprland startup
 

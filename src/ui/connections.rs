@@ -290,7 +290,7 @@ fn build(control: Control) -> Rc<Panel> {
 
 pub fn open(root: &Path, control: Control) -> Result<()> {
     gtk::init().context("connect to your desktop session")?;
-    style(&root.join("launcher.css"))?;
+    let _palette = style(&root.join("launcher.css"))?;
     let panel = build(control);
     let main = glib::MainLoop::new(None, false);
     let quit = main.clone();

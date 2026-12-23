@@ -1,0 +1,8 @@
+[templates.raiden]
+input_path = "~/.config/matugen/templates/raiden.css"
+output_path = "~/.config/raiden/palette.css"
+post_hook = "touch -c ~/.config/raiden/bar.css"
+
+[templates.raiden-files]
+input_path = "~/.config/matugen/templates/raiden-yazi.toml"
+output_path = "~/.config/raiden/yazi/theme.toml"
